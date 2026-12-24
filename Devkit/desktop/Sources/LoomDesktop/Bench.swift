@@ -83,7 +83,7 @@ final class Bench: SceneStage {
             if footprints.count > SettledMemory.frames { finish(report) }
         }
         let start = ContinuousClock.now
-        #if os(Linux)
+        #if os(Linux) || os(Windows)
         pictures.deliverPhotos()
         #endif
         if (0..<frames).contains(index) {

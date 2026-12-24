@@ -117,7 +117,7 @@ final class BenchPictures {
         return id
     }
 
-    #if os(Linux)
+    #if os(Linux) || os(Windows)
     private var delivered = 0
 
     func deliverPhotos() {
@@ -130,14 +130,14 @@ final class BenchPictures {
         if let id = ready[key] { return id }
         let id = loom_image_create(), originals = originals
         ready[key] = id
-        #if os(Linux)
+        #if os(Linux) || os(Windows)
         let didDeliver = { [weak self] in self?.delivered += 1 }
         #endif
         queue.async {
             let made = originals[number % Self.photos].resized(to: width)
             DispatchQueue.main.async {
                 _ = Self.show(made, as: id)
-                #if os(Linux)
+                #if os(Linux) || os(Windows)
                 didDeliver()
                 #endif
                 loom_host_redraw()
